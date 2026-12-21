@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=brMplayer
+Comment=Reproductor de música local con interfaz Caelestia × brplayer
+Exec=brmplayer-linux
+Icon=brmplayer-linux
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Player;Music;
+Keywords=music;player;audio;brmplayer;mp3;flac;
+StartupWMClass=brmplayer-linux

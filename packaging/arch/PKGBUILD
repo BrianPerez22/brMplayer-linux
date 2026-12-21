@@ -1,0 +1,44 @@
+# Maintainer: Brian Perez <128408630+BrianPerez22@users.noreply.github.com>
+pkgname=brmplayer-linux
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Cliente local de escritorio para brMplayer (Tauri v2 + WebKitGTK, UI idéntica a brMplayer-web)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/BrianPerez22/brMplayer-linux"
+license=('MPL-2.0')
+depends=(
+  'webkit2gtk-4.1'
+  'gtk3'
+  'libayatana-appindicator'
+  'sqlite'
+  'openssl'
+  'ffmpeg'
+  'yt-dlp'
+)
+optdepends=(
+  'deno: mejora la extracción de YouTube en yt-dlp'
+  'brmplayer: daemon core instalado globalmente en /usr/bin/brmplayer'
+)
+makedepends=(
+  'rust'
+  'cargo'
+  'pkgconf'
+  'nodejs'
+  'npm'
+)
+source=()
+sha256sums=()
+
+build() {
+  local root="${startdir}/../.."
+  "$root/scripts/sync-ui.sh"
+  cargo build --release --manifest-path "$root/src-tauri/Cargo.toml"
+}
+
+package() {
+  local root="${startdir}/../.."
+  install -Dm755 "$root/src-tauri/target/release/brmplayer-linux" "$pkgdir/usr/bin/brmplayer-linux"
+  install -Dm644 "$root/packaging/arch/brmplayer-linux.desktop" "$pkgdir/usr/share/applications/brmplayer-linux.desktop"
+  install -Dm644 "$root/src-tauri/icons/icon.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/brmplayer-linux.png"
+  install -Dm644 "$root/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

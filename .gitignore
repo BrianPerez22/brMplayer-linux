@@ -1,0 +1,7 @@
+/target
+/src-tauri/target
+/ui/*
+!/ui/.gitkeep
+*.pkg.tar.zst
+/packaging/arch/src
+/packaging/arch/pkg
